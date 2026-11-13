@@ -465,7 +465,10 @@ class HookTests(ManagedCase):
         self.assertEqual(before, sorted(str(p) for p in self.root.rglob('*')))
 
     def test_h18_no_hook_declarations(self):
-        self.assertEqual(list(ROOT.rglob('SKILL.md')), [ROOT / 'skills' / 'yomiyasu' / 'SKILL.md'])
+        self.assertEqual(set(ROOT.rglob('SKILL.md')), {
+            ROOT / 'skills' / 'yomiyasu' / 'SKILL.md',
+            ROOT / 'skills' / 'yomiyasu-codex' / 'SKILL.md',
+        })
         front = (ROOT / 'skills' / 'yomiyasu' / 'SKILL.md').read_text(encoding='utf-8').split('---')[1]
         self.assertNotIn('hooks:', front)
         for path in (ROOT / 'hooks', ROOT / 'skills' / 'yomiyasu' / 'hooks', ROOT / '.codex-plugin', ROOT / 'skills' / 'yomiyasu' / '.codex-plugin'):

@@ -1,0 +1,3 @@
+interface:
+  display_name: "日本語推敲・Codex版"
+  short_description: "原意・条件・専門語・文体を保ち、原文との差分を確かめて日本語を推敲する"

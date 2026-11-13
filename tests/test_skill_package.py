@@ -1,4 +1,4 @@
-"""Keep the distribution discoverable without duplicate skill definitions."""
+"""Keep the upstream and Codex skill entries discoverable and resources intact."""
 import json
 from pathlib import Path
 import unittest
@@ -34,9 +34,12 @@ def hidden_characters(text):
 
 
 class SkillPackageTests(unittest.TestCase):
-    def test_single_discoverable_entrypoint(self):
+    def test_discoverable_entrypoints(self):
         entries = sorted(ROOT.rglob("SKILL.md"))
-        self.assertEqual(entries, [PACKAGE / "SKILL.md"])
+        self.assertEqual(entries, sorted([
+            PACKAGE / "SKILL.md",
+            ROOT / "skills" / "yomiyasu-codex" / "SKILL.md",
+        ]))
 
     def test_plugin_points_to_skill_parent(self):
         manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

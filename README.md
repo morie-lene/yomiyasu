@@ -1,3 +1,9 @@
+このフォークでは、Codex 向けの非公式派生版 `yomiyasu-codex` を追加している。[導入・使い方](CODEX.md)／[スキル一式](skills/yomiyasu-codex/)。
+
+以下は上流原版の説明。原版の比較成績は、この派生版の性能を示すものではない。
+
+---
+
 <p align="center">
   <img src="./assets/yomiyasu_logo.jpg" alt="yomiyasu logo" width="700">
 </p>
